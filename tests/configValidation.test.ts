@@ -224,12 +224,17 @@ describe('validateConfig', () => {
             expect(config.ollamaPort).toBe('8080');
         });
 
-        it('should reject localhost string (not IPv4)', () => {
+        it('should accept localhost as an Ollama hostname', () => {
             process.env.IP_ADDRESS = 'localhost';
             process.env.OLLAMA_PORT = '11434';
 
-            // getEnvVar validates IP_ADDRESS as IPv4, so 'localhost' is rejected
-            expect(() => validateConfig()).toThrow(/IP_ADDRESS.*not a valid IPv4/i);
+            expect(validateConfig().ollamaUrl).toBe('http://localhost:11434');
+        });
+
+        it('should reject an invalid Ollama hostname', () => {
+            process.env.IP_ADDRESS = 'invalid host';
+
+            expect(() => validateConfig()).toThrow(/IP_ADDRESS.*valid IPv4 address or hostname/i);
         });
 
         it('should throw error for invalid port', () => {
