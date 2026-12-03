@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getEnvVar } from '../src/utils/index.js'
 
 /**
@@ -13,8 +13,13 @@ describe('Environment Setup', () => {
         clientToken: 'CLIENT_TOKEN',
     }
 
-    // set keys in environment
-    process.env['clientToken'] = keys.clientToken
+    const testToken = ['a'.repeat(24), 'b'.repeat(6), 'c'.repeat(38)].join('.')
+    beforeEach(() => {
+        vi.stubEnv('CLIENT_TOKEN', testToken)
+        vi.stubEnv('clientToken', keys.clientToken)
+        vi.stubEnv('NON_EXISTENT_KEY', undefined)
+    })
+    afterEach(() => vi.unstubAllEnvs())
 
     // test for non-empty string
     it('returns a non-empty string', () => {

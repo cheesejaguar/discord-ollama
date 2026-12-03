@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { Events } from 'discord.js'
 import events from '../src/events/index.js'
 
 /**
@@ -25,7 +26,8 @@ describe('Events Existence', () => {
 
     // test specific events in the object
     it('references specific events', () => {
-        const eventsString = events.map(e => e.key.toString()).join(', ')
-        expect(eventsString).toBe('ready, messageCreate, interactionCreate, threadDelete')
+        expect(events.map(event => event.key)).toEqual([
+            Events.ClientReady, Events.MessageCreate, Events.InteractionCreate, Events.ThreadDelete
+        ])
     })
 })
