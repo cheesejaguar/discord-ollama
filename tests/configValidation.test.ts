@@ -9,8 +9,15 @@ describe('validateConfig', () => {
     let originalEnv: NodeJS.ProcessEnv;
 
     beforeEach(() => {
-        // Save original environment
         originalEnv = { ...process.env };
+        // The CI dotenv file and a developer's shell must not configure these unit tests.
+        for (const key of [
+            'CLIENT_TOKEN', 'IP_ADDRESS', 'OLLAMA_PORT', 'OLLAMA_API_KEY',
+            'DEFAULT_MODEL', 'DATA_DIR', 'LOG_LEVEL', 'LOG_TO_FILE',
+            'OLLAMA_TIMEOUT_MS', 'RATE_LIMIT_SECONDS'
+        ]) {
+            delete process.env[key];
+        }
     });
 
     afterEach(() => {
